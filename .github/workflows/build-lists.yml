@@ -1,0 +1,37 @@
+name: Build model lists
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted, prereleased, released]
+  schedule:
+    - cron: '17 * * * *'  # picks up sunnypilot's new models
+  push:
+    branches: [main]
+    paths: [build_lists.py, .github/workflows/build-lists.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-lists
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: build
+        run: python3 build_lists.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: always()
+        run: |
+          git add -- *.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update model lists"
+          git push
