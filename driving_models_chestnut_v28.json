@@ -1080,6 +1080,36 @@
           }
         }
       ]
+    },
+    {
+      "short_name": "LRVWE",
+      "display_name": "rvwe by Lukas, Rivian (December 31, 2026)",
+      "ref": "local-4199ef959d7628b89c0d978144b673d67beffd9e28574f1acd1f691f59324e3f",
+      "index": 1003,
+      "is_20hz": true,
+      "is_big": true,
+      "environment": "development",
+      "runner": "tinygrad",
+      "minimum_selector_version": "21",
+      "generation": "12",
+      "build_time": "",
+      "overrides": {
+        "folder": "EVPilot Models",
+        "lat": ".0",
+        "long": ".3"
+      },
+      "models": [
+        {
+          "type": "chunked",
+          "artifact": {
+            "file_name": "driving_local_rvwe_4199ef95_tinygrad.pkl",
+            "download_uri": {
+              "url": "https://github.com/evpilotgo/models/releases/download/rvwe/driving_local_rvwe_4199ef95_tinygrad.pkl",
+              "sha256": "4199ef959d7628b89c0d978144b673d67beffd9e28574f1acd1f691f59324e3f"
+            }
+          }
+        }
+      ]
     }
   ]
 }
